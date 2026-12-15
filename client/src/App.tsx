@@ -37,7 +37,7 @@ function App() {
         <Route path="/zine-archive" element={<Layout />}>
           <Route index element={<ZineArchive />} />
         </Route>
-        <Route path="/kayden">
+        {/* <Route path="/kayden">
           <Route index element={<Kayden />} />
         </Route>
         <Route path="/kayden-art">
@@ -45,7 +45,7 @@ function App() {
         </Route>
         <Route path="/kayden-comics">
           <Route index element={<KaydenArt />} />
-        </Route>
+        </Route> */}
         <Route path='/admin' Component={() => {
           window.location.href = import.meta.env.VITE_ADMIN_URL;
           return null;
