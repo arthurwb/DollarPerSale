@@ -37,9 +37,15 @@ function App() {
         <Route path="/zine-archive" element={<Layout />}>
           <Route index element={<ZineArchive />} />
         </Route>
-        <Route path="/kayden" element={<Kayden />} />
-        <Route path="/kayden-art" element={<KaydenComics />} />
-        <Route path="/kayden-comics" element={<KaydenArt />} />
+        <Route path="/kayden">
+          <Route index element={<Kayden />} />
+        </Route>
+        <Route path="/kayden-art">
+          <Route index element={<KaydenComics />} />
+        </Route>
+        <Route path="/kayden-comics">
+          <Route index element={<KaydenArt />} />
+        </Route>
         <Route path='/admin' Component={() => {
           window.location.href = import.meta.env.VITE_ADMIN_URL;
           return null;
