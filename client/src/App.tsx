@@ -8,7 +8,6 @@ import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
 import Head from "./pages/Head";
 import ZineArchive from "./pages/ZineArchive";
-import Kayden from "./pages/Kayden";
 
 function App() {
   return (
@@ -35,7 +34,6 @@ function App() {
         <Route path="/zine-archive" element={<Layout />}>
           <Route index element={<ZineArchive />} />
         </Route>
-        <Route path="/kayden/*" element={<Kayden />} />
         <Route path='/admin' Component={() => {
           window.location.href = import.meta.env.VITE_ADMIN_URL;
           return null;
