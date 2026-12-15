@@ -8,6 +8,7 @@ import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
 import Head from "./pages/Head";
 import ZineArchive from "./pages/ZineArchive";
+import Kayden from "./pages/Kayden";
 // import Kayden from "./pages/Kayden";
 // import KaydenComics from "./pages/KaydenComics";
 // import KaydenArt from "./pages/KaydenArt";
@@ -37,6 +38,7 @@ function App() {
         <Route path="/zine-archive" element={<Layout />}>
           <Route index element={<ZineArchive />} />
         </Route>
+        <Route path="/kayden" element={<Kayden />} />
         {/* <Route path="/kayden">
           <Route index element={<Kayden />} />
         </Route>
