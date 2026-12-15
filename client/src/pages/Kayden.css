@@ -1,0 +1,29 @@
+.kayden-page {
+  min-height: 100vh;
+  padding: 16px;
+  color: #000;
+  background: #fff;
+  font: 16px Arial, sans-serif;
+}
+
+.kayden-page *, .kayden-page *::before, .kayden-page *::after { box-sizing: border-box; }
+.kayden-page a { color: #000; text-decoration: underline; }
+.kayden-page a:hover { text-decoration-thickness: 2px; }
+.kayden-page header { border-bottom: 1px solid #000; }
+.kayden-page nav { display: flex; gap: 16px; padding: 12px 0; }
+.kayden-content { max-width: 900px; margin: 0 auto; padding: 20px 0; }
+.kayden-page h1, .kayden-page h2, .kayden-page p { margin: 0 0 16px; }
+.kayden-page h1 { font-size: 24px; }
+.kayden-page h2 { font-size: 18px; }
+.kayden-entry-list { margin: 0; padding-left: 22px; }
+.kayden-entry-list li { margin: 8px 0; }
+.kayden-entry-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.kayden-entry-grid article { min-width: 0; }
+.kayden-image-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+.kayden-image-grid img { display: block; width: 100%; height: auto; border: 1px solid #000; }
+.kayden-preserve-lines { white-space: pre-line; }
+
+@media (max-width: 500px) {
+  .kayden-page { padding: 12px; }
+  .kayden-image-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+}

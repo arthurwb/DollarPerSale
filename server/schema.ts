@@ -97,5 +97,34 @@ export const lists = {
       yearMonth: integer({ validation: { isRequired: true } }),
       link: text({ validation: { isRequired: true } }),
     }
-  })
+  }),
+
+  Kayden_art: list({
+    access: allowAll,
+    fields: {
+      url: text({ validation: { isRequired: true } }),
+      title: text(),
+      description: text({ ui: { displayMode: 'textarea' } }),
+      date: timestamp(),
+    },
+  }),
+
+  Kayden_comics: list({
+    access: allowAll,
+    fields: {
+      title: text({ validation: { isRequired: true } }),
+      description: text({ ui: { displayMode: 'textarea' } }),
+      pages: relationship({ ref: 'Kayden_comics_pages.comic', many: true }),
+    },
+  }),
+
+  Kayden_comics_pages: list({
+    access: allowAll,
+    fields: {
+      url: text({ validation: { isRequired: true } }),
+      pageNumber: integer({ validation: { isRequired: true } }),
+      comic: relationship({ ref: 'Kayden_comics.pages', validation: { isRequired: true } }),
+      description: text({ ui: { displayMode: 'textarea' } }),
+    },
+  }),
 } satisfies Lists;
