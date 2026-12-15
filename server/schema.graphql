@@ -276,6 +276,179 @@ input ZineArchiveCreateInput {
   link: String
 }
 
+type Kayden_art {
+  id: ID!
+  url: String
+  title: String
+  description: String
+  date: DateTime
+}
+
+input Kayden_artWhereUniqueInput {
+  id: ID
+}
+
+input Kayden_artWhereInput {
+  AND: [Kayden_artWhereInput!]
+  OR: [Kayden_artWhereInput!]
+  NOT: [Kayden_artWhereInput!]
+  id: IDFilter
+  url: StringFilter
+  title: StringFilter
+  description: StringFilter
+  date: DateTimeNullableFilter
+}
+
+input Kayden_artOrderByInput {
+  id: OrderDirection
+  url: OrderDirection
+  title: OrderDirection
+  description: OrderDirection
+  date: OrderDirection
+}
+
+input Kayden_artUpdateInput {
+  url: String
+  title: String
+  description: String
+  date: DateTime
+}
+
+input Kayden_artUpdateArgs {
+  where: Kayden_artWhereUniqueInput!
+  data: Kayden_artUpdateInput!
+}
+
+input Kayden_artCreateInput {
+  url: String
+  title: String
+  description: String
+  date: DateTime
+}
+
+type Kayden_comics {
+  id: ID!
+  title: String
+  description: String
+  pages(where: Kayden_comics_pagesWhereInput! = {}, orderBy: [Kayden_comics_pagesOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: Kayden_comics_pagesWhereUniqueInput): [Kayden_comics_pages!]
+  pagesCount(where: Kayden_comics_pagesWhereInput! = {}): Int
+}
+
+input Kayden_comicsWhereUniqueInput {
+  id: ID
+}
+
+input Kayden_comicsWhereInput {
+  AND: [Kayden_comicsWhereInput!]
+  OR: [Kayden_comicsWhereInput!]
+  NOT: [Kayden_comicsWhereInput!]
+  id: IDFilter
+  title: StringFilter
+  description: StringFilter
+  pages: Kayden_comics_pagesManyRelationFilter
+}
+
+input Kayden_comics_pagesManyRelationFilter {
+  every: Kayden_comics_pagesWhereInput
+  some: Kayden_comics_pagesWhereInput
+  none: Kayden_comics_pagesWhereInput
+}
+
+input Kayden_comicsOrderByInput {
+  id: OrderDirection
+  title: OrderDirection
+  description: OrderDirection
+}
+
+input Kayden_comicsUpdateInput {
+  title: String
+  description: String
+  pages: Kayden_comics_pagesRelateToManyForUpdateInput
+}
+
+input Kayden_comics_pagesRelateToManyForUpdateInput {
+  disconnect: [Kayden_comics_pagesWhereUniqueInput!]
+  set: [Kayden_comics_pagesWhereUniqueInput!]
+  create: [Kayden_comics_pagesCreateInput!]
+  connect: [Kayden_comics_pagesWhereUniqueInput!]
+}
+
+input Kayden_comicsUpdateArgs {
+  where: Kayden_comicsWhereUniqueInput!
+  data: Kayden_comicsUpdateInput!
+}
+
+input Kayden_comicsCreateInput {
+  title: String
+  description: String
+  pages: Kayden_comics_pagesRelateToManyForCreateInput
+}
+
+input Kayden_comics_pagesRelateToManyForCreateInput {
+  create: [Kayden_comics_pagesCreateInput!]
+  connect: [Kayden_comics_pagesWhereUniqueInput!]
+}
+
+type Kayden_comics_pages {
+  id: ID!
+  url: String
+  pageNumber: Int
+  comic: Kayden_comics
+  description: String
+}
+
+input Kayden_comics_pagesWhereUniqueInput {
+  id: ID
+}
+
+input Kayden_comics_pagesWhereInput {
+  AND: [Kayden_comics_pagesWhereInput!]
+  OR: [Kayden_comics_pagesWhereInput!]
+  NOT: [Kayden_comics_pagesWhereInput!]
+  id: IDFilter
+  url: StringFilter
+  pageNumber: IntFilter
+  comic: Kayden_comicsWhereInput
+  description: StringFilter
+}
+
+input Kayden_comics_pagesOrderByInput {
+  id: OrderDirection
+  url: OrderDirection
+  pageNumber: OrderDirection
+  description: OrderDirection
+}
+
+input Kayden_comics_pagesUpdateInput {
+  url: String
+  pageNumber: Int
+  comic: Kayden_comicsRelateToOneForUpdateInput
+  description: String
+}
+
+input Kayden_comicsRelateToOneForUpdateInput {
+  create: Kayden_comicsCreateInput
+  connect: Kayden_comicsWhereUniqueInput
+  disconnect: Boolean
+}
+
+input Kayden_comics_pagesUpdateArgs {
+  where: Kayden_comics_pagesWhereUniqueInput!
+  data: Kayden_comics_pagesUpdateInput!
+}
+
+input Kayden_comics_pagesCreateInput {
+  url: String
+  pageNumber: Int
+  comic: Kayden_comicsRelateToOneForCreateInput
+  description: String
+}
+
+input Kayden_comicsRelateToOneForCreateInput {
+  create: Kayden_comicsCreateInput
+  connect: Kayden_comicsWhereUniqueInput
+}
+
 """
 The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
 """
@@ -306,6 +479,24 @@ type Mutation {
   updateZineArchives(data: [ZineArchiveUpdateArgs!]!): [ZineArchive]
   deleteZineArchive(where: ZineArchiveWhereUniqueInput!): ZineArchive
   deleteZineArchives(where: [ZineArchiveWhereUniqueInput!]!): [ZineArchive]
+  createKayden_art(data: Kayden_artCreateInput!): Kayden_art
+  createKaydenArts(data: [Kayden_artCreateInput!]!): [Kayden_art]
+  updateKayden_art(where: Kayden_artWhereUniqueInput!, data: Kayden_artUpdateInput!): Kayden_art
+  updateKaydenArts(data: [Kayden_artUpdateArgs!]!): [Kayden_art]
+  deleteKayden_art(where: Kayden_artWhereUniqueInput!): Kayden_art
+  deleteKaydenArts(where: [Kayden_artWhereUniqueInput!]!): [Kayden_art]
+  createKayden_comics(data: Kayden_comicsCreateInput!): Kayden_comics
+  createKaydenComics(data: [Kayden_comicsCreateInput!]!): [Kayden_comics]
+  updateKayden_comics(where: Kayden_comicsWhereUniqueInput!, data: Kayden_comicsUpdateInput!): Kayden_comics
+  updateKaydenComics(data: [Kayden_comicsUpdateArgs!]!): [Kayden_comics]
+  deleteKayden_comics(where: Kayden_comicsWhereUniqueInput!): Kayden_comics
+  deleteKaydenComics(where: [Kayden_comicsWhereUniqueInput!]!): [Kayden_comics]
+  createKayden_comics_pages(data: Kayden_comics_pagesCreateInput!): Kayden_comics_pages
+  createKaydenComicsPages(data: [Kayden_comics_pagesCreateInput!]!): [Kayden_comics_pages]
+  updateKayden_comics_pages(where: Kayden_comics_pagesWhereUniqueInput!, data: Kayden_comics_pagesUpdateInput!): Kayden_comics_pages
+  updateKaydenComicsPages(data: [Kayden_comics_pagesUpdateArgs!]!): [Kayden_comics_pages]
+  deleteKayden_comics_pages(where: Kayden_comics_pagesWhereUniqueInput!): Kayden_comics_pages
+  deleteKaydenComicsPages(where: [Kayden_comics_pagesWhereUniqueInput!]!): [Kayden_comics_pages]
   endSession: Boolean!
   authenticateUserWithPassword(email: String!, password: String!): UserAuthenticationWithPasswordResult
 }
@@ -334,6 +525,15 @@ type Query {
   zineArchive(where: ZineArchiveWhereUniqueInput!): ZineArchive
   zineArchives(where: ZineArchiveWhereInput! = {}, orderBy: [ZineArchiveOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: ZineArchiveWhereUniqueInput): [ZineArchive!]
   zineArchivesCount(where: ZineArchiveWhereInput! = {}): Int
+  kayden_art(where: Kayden_artWhereUniqueInput!): Kayden_art
+  kaydenArts(where: Kayden_artWhereInput! = {}, orderBy: [Kayden_artOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: Kayden_artWhereUniqueInput): [Kayden_art!]
+  kaydenArtsCount(where: Kayden_artWhereInput! = {}): Int
+  kayden_comics(where: Kayden_comicsWhereUniqueInput!): Kayden_comics
+  kaydenComics(where: Kayden_comicsWhereInput! = {}, orderBy: [Kayden_comicsOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: Kayden_comicsWhereUniqueInput): [Kayden_comics!]
+  kaydenComicsCount(where: Kayden_comicsWhereInput! = {}): Int
+  kayden_comics_pages(where: Kayden_comics_pagesWhereUniqueInput!): Kayden_comics_pages
+  kaydenComicsPages(where: Kayden_comics_pagesWhereInput! = {}, orderBy: [Kayden_comics_pagesOrderByInput!]! = [], take: Int, skip: Int! = 0, cursor: Kayden_comics_pagesWhereUniqueInput): [Kayden_comics_pages!]
+  kaydenComicsPagesCount(where: Kayden_comics_pagesWhereInput! = {}): Int
   keystone: KeystoneMeta!
   authenticatedItem: AuthenticatedItem
 }

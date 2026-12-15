@@ -42,3 +42,29 @@ model ZineArchive {
   yearMonth Int
   link      String @default("")
 }
+
+model Kayden_art {
+  id          String    @id @default(cuid())
+  url         String    @default("")
+  title       String    @default("")
+  description String    @default("")
+  date        DateTime?
+}
+
+model Kayden_comics {
+  id          String                @id @default(cuid())
+  title       String                @default("")
+  description String                @default("")
+  pages       Kayden_comics_pages[] @relation("Kayden_comics_pages_comic")
+}
+
+model Kayden_comics_pages {
+  id          String         @id @default(cuid())
+  url         String         @default("")
+  pageNumber  Int
+  comic       Kayden_comics? @relation("Kayden_comics_pages_comic", fields: [comicId], references: [id])
+  comicId     String?        @map("comic")
+  description String         @default("")
+
+  @@index([comicId])
+}
