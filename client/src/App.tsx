@@ -8,9 +8,9 @@ import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
 import Head from "./pages/Head";
 import ZineArchive from "./pages/ZineArchive";
-import Kayden from "./pages/Kayden";
-import KaydenComics from "./pages/KaydenComics";
-import KaydenArt from "./pages/KaydenArt";
+// import Kayden from "./pages/Kayden";
+// import KaydenComics from "./pages/KaydenComics";
+// import KaydenArt from "./pages/KaydenArt";
 
 function App() {
   return (
